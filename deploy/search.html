@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+<title>VSKDOLL 상품 검색</title>
+<style>
+  html, body {
+    max-width: 1920px;
+    min-width: 360px;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: none;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: #fafafa;
+    color: #1a1a1a;
+    min-height: 100vh;
+  }
+
+  .search-bar input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #fafafa;
+    color: #1a1a1a;
+  }
+
+  .search-bar input:focus {
+    border-color: #111;
+    background: #fff;
+  }
+
+  .search-bar input::placeholder { color: #aaa; }
+
+  .search-bar button {
+    padding: 14px 20px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .search-bar button:hover { background: #333; }
+
+  main {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px 48px 48px;
+    box-sizing: border-box;
+  }
+
+  .status {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 16px;
+    text-align: right;
+    min-height: 20px;
+  }
+
+  .status span { color: #111; font-weight: 600; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 0;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid #efefef;
+    transition: transform 0.18s, box-shadow 0.18s;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+  }
+
+  /* 「바로출발」 배지 — 쇼핑몰 목록(5-1 thumb_badge.py)과 같은 이미지·위치 (2026-10-16) */
+  .card-thumb { position: relative; }
+  .vsk-ship-badge {
+    position: absolute; left: 12px; bottom: 12px;
+    width: 34%; max-width: 88px; min-width: 52px;
+    z-index: 6; pointer-events: none;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.3));
+  }
+
+  .card-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: #f0f0f0;
+    display: block;
+  }
+
+  .card-img-placeholder {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #f0f0f0 0%, #e4e4e4 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ccc;
+    font-size: 28px;
+  }
+
+  .card-body {
+    padding: 12px 12px 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .card-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #111;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-options {
+    font-size: 11.5px;
+    color: #888;
+    line-height: 1.5;
+    margin-top: auto;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: #aaa;
+    font-size: 15px;
+    grid-column: 1 / -1;
+  }
+
+  .loading {
+    text-align: center;
+    padding: 60px;
+    color: #aaa;
+    font-size: 14px;
+  }
+
+  @media (max-width: 600px) {
+    /* 상단 여백 최소화 — 고정 헤더가 없는데 60px 이 남아 있어 검색바가 아래로 밀려 있었음 */
+    body { padding-top: 6px; }
+    /* 모바일: 메인 헤더 검색바와 동일하게 한 줄 (검색창1 + 검색창2 + 검색버튼)
+       — 인라인 style 을 이겨야 해서 padding/font-size/gap 은 !important 필요 */
+    .search-bar { flex-direction: row; gap: 3px !important; align-items: center; }
+    .search-bar input {
+      width: auto; flex: 1 !important; min-width: 0;
+      height: 34px; padding: 0 6px !important; font-size: 12px !important;
+      border-radius: 4px !important; border-width: 1px !important;
+    }
+    .search-bar button {
+      width: auto; flex: none; flex-shrink: 0;
+      height: 34px; padding: 0 10px !important; font-size: 12px !important;
+      border-radius: 4px !important; white-space: nowrap;
+    }
+    main {
+      padding: 6px 11px 48px;
+    }
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+    .card {
+      margin-bottom: 35px;
+    }
+    .logo { font-size: 15px; }
+  }
+
+  @media (max-width: 360px) {
+    main { padding: 6px 11px 48px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 0; }
+    .card { margin-bottom: 35px; }
+  }
+
+  .tag {
+    display: inline-block;
+    background: #f4f4f4;
+    color: #555;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 11px;
+    margin: 2px 2px 0 0;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="search-bar" style="display:flex; gap:8px; margin-bottom:16px;">
+    <input type="search" inputmode="search" id="nameInput" placeholder="상품명, 키워드 검색" autocomplete="off" style="flex:1; padding:11px 14px; border:1.5px solid #ddd; border-radius:8px; font-size:14px; outline:none; background:#fafafa; color:#1a1a1a;">
+    <input type="search" inputmode="search" id="optionInput" placeholder="색상·사이즈 검색..." autocomplete="off" style="flex:1; padding:11px 14px; border:1.5px solid #ddd; border-radius:8px; font-size:14px; outline:none; background:#fafafa; color:#1a1a1a;">
+    <button onclick="doSearch()" style="padding:11px 20px; background:#111; color:#fff; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer;">검색</button>
+  </div>
+  <div class="status" id="status"></div>
+  <div class="grid" id="grid">
+    <div class="loading">상품 데이터를 불러오는 중...</div>
+  </div>
+</main>
+
+<script>
+  /* 바로출발 누끼 이미지 — 5-1 work/바로출발_누끼.b64 와 같은 것 (쇼핑몰 목록 배지와 동일) */
+  const SHIP_SRC = "data:image/png;base64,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";
+
+let allProducts = [];
+
+async function loadData() {
+  try {
+    /* 2026-12-03: 목록은 큐레이션봇이 깃허브 공개 페이지에 3분마다 올린다(카페24 로그인 불필요).
+       깃허브를 못 읽을 때만 예전 카페24 사본을 읽는다. */
+    let res;
+    try {
+      res = await fetch('https://vskdoll.github.io/vskdoll-shop-data/search_index.json?v=' + Date.now());
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    } catch (e1) {
+      res = await fetch('https://vskdoll.com/search_index.json?v=' + Date.now());
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    }
+    allProducts = await res.json();
+    const _p = new URLSearchParams(window.location.search);
+    if (!_p.get('name') && !_p.get('option')) {
+      document.getElementById('status').innerHTML = `전체 <span>${allProducts.length}</span>개 상품`;
+      renderCards(allProducts);
+    }
+  } catch (e) {
+    document.getElementById('grid').innerHTML =
+      '<div class="no-results">데이터를 불러오지 못했습니다.<br><small>' + e.message + '</small></div>';
+  }
+}
+
+function doSearch() {
+  const nameInput = document.getElementById('nameInput');
+  const optionInput = document.getElementById('optionInput');
+  const products = allProducts;
+
+  const nameQuery = nameInput.value.trim().toLowerCase();
+  const optionQuery = optionInput.value.trim().toLowerCase();
+
+  const filtered = products.filter(p => {
+    const nameMatch = nameQuery === '' || p.name.toLowerCase().includes(nameQuery);
+    const optionMatch = optionQuery === '' || p.options.some(opt => opt.toLowerCase().includes(optionQuery));
+    return nameMatch && optionMatch;
+  });
+
+  const statusEl = document.getElementById('status');
+  if (nameQuery === '' && optionQuery === '') {
+    statusEl.innerHTML = `전체 <span>${allProducts.length}</span>개 상품`;
+  } else {
+    statusEl.innerHTML = `검색결과 <span>${filtered.length}</span>개`;
+  }
+
+  renderCards(filtered);
+}
+
+function renderCards(products) {
+  const grid = document.getElementById('grid');
+
+  if (products.length === 0) {
+    const q = [document.getElementById('nameInput').value.trim(), document.getElementById('optionInput').value.trim()].filter(Boolean).join(' + ');
+    grid.innerHTML = `<div class="no-results">${q ? `"${q}" 검색 결과가 없습니다.<br><small>다른 키워드로 검색해보세요</small>` : '상품이 없습니다.'}</div>`;
+    return;
+  }
+
+  grid.innerHTML = products.map(p => {
+    const imgHtml = p.image
+      ? `<img class="card-img" src="${escHtml(p.image)}" alt="${escHtml(p.name)}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=\\'card-img-placeholder\\'>🛍</div>'">`
+      : `<div class="card-img-placeholder">🛍</div>`;
+
+    let optHtml = '';
+    if (p.options && p.options.length > 0) {
+      const MAX = 6;
+      const shown = p.options.slice(0, MAX).map(o => `<span class="tag">${escHtml(o)}</span>`).join('');
+      const extra = p.options.length > MAX ? `<span class="tag">+${p.options.length - MAX}</span>` : '';
+      optHtml = `<div class="card-options">${shown}${extra}</div>`;
+    }
+
+    const shipHtml = p.ship ? `<img class="vsk-ship-badge" src="${SHIP_SRC}" alt="바로출발">` : '';
+
+    return `<a class="card" href="${escHtml(p.url)}" target="_top">
+  <div class="card-thumb">${imgHtml}${shipHtml}</div>
+  <div class="card-body">
+    <div class="card-name">${escHtml(p.name)}</div>
+    ${optHtml}
+  </div>
+</a>`;
+  }).join('');
+}
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+document.getElementById('nameInput').addEventListener('input', doSearch);
+document.getElementById('optionInput').addEventListener('input', doSearch);
+document.getElementById('nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+document.getElementById('optionInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+// 페이지 이탈 시 zoom 강제 리셋 (뒤로가기 후 홈페이지 확대 방지)
+window.addEventListener('pagehide', function() {
+  var meta = document.querySelector('meta[name="viewport"]');
+  if (meta) meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no');
+});
+// BFCache로 복원될 때도 처리
+window.addEventListener('pageshow', function(e) {
+  if (e.persisted) {
+    var meta = document.querySelector('meta[name="viewport"]');
+    if (meta) {
+      meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no');
+    }
+  }
+});
+
+loadData().then(() => {
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get('name') || '';
+  const option = params.get('option') || '';
+  if (name || option) {
+    document.getElementById('nameInput').value = name;
+    document.getElementById('optionInput').value = option;
+    doSearch();
+  }
+});
+</script>
+</body>
+</html>

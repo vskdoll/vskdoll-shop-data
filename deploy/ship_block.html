@@ -1,0 +1,70 @@
+<!-- vsk-ship-list start: 썸네일 「바로출발」 배지 — 봇이 다시 쓰는 구간 -->
+<script>window.VSK_SHIP="12,13,14,16,18,21,22,24,25,26,29,30,31,33,36,37,38,42,43,44,45,47,48,49,51,54,55,58,64,69,71,72,73,74,75,76,79,81,82,84,85,88,90,91,93,100,101,105,110,112,115,116,117,118,121,122,124,127,132,133,134,135,136,138,140,141,142,144,145,146,150,151,152,153,158,160,161,162,163,166,169,171,174,175,177,179,181,184,185,186,189,190,201,204,207,208,210,214,216,217,219,220,223,225,226,229,233,235,237,238,243,245,246,247,251,253,257,258,262,264,266,267,268,269,274,276,277,278,281,282,283,286,287,289,293,294,301,305,306,308,310,313,315,316,321,324,327,328,333,338,341,344,345,349,350,351,352,354,355,359,360,361,365,367,369,370,371,374,376,377,378,379,380,383,384,385,392,393,394,398,401,402,403,406,408,409,410,418,423,424,426,427,428,429,431,433,434,436,437,440,444,446,447,448,449,450,452,454,457,458,460,461,463,465,467,469,474,477,478,481,486,499,502,504,507,508,510,512,514,515,516,518,525,526,527,530,534,536,541,542,546,547,548,550,551,552,554,555,560,561,568,571,572,576,577,578,582,583,591,592,595,598,599,604,605,608,609,611,612,619,622,626,628,630,635,636,638,639,640,643,647,650,652,654,655,656,686,688,692,694,695,701,704,705,711,712,723,726,728,729,730,731,732,733,734,737,739,740,741,743,744,746,750,752,753,756,757,759,760,761,762,765,766,767,769,775,783,791,797,798,802,810,813,815,822,824,825,840,841,843,844,845,847,848,849,854,855,860,865,869,870,874,875,877,880,889,890,894,897,900,902,903,905,906,907,909,912,913,922,924,930,931,936,938,942,950,954,958,959,963,964,968,974,975,978,979,980,982,983,984,985,986,988,996,997,998,999,1001,1002,1003,1004,1006,1008,1009,1011,1013,1016,1017,1018,1020,1021,1022,1024,1026,1027,1031,1035,1036,1039,1040,1042,1045,1049,1050,1052,1054,1055,1056,1057,1059,1060,1061,1063,1065,1066,1068,1069,1072,1073,1074,1079,1086,1089,1090,1091,1094,1095,1096,1099,1103,1112,1115,1116,1118,1119,1120,1122,1123,1124,1125,1126,1129,1131,1132,1133,1136,1137,1138,1139,1142,1148,1149,1153,1154,1159,1161,1162,1163,1164,1170,1171,1172,1174,1176,1177,1178,1180,1183,1194,1195,1196,1208,1211,1218,1219,1226,1229,1234,1236,1239,1240,1249,1250,1258,1260,1262,1272,1274,1279,1282,1283,1284,1286,1290,1298,1300,1305,1312,1319,1322,1325,1327,1328,1335,1336,1337,1342,1343,1361,1362,1365,1366,1367,1369,1373,1378,1379,1387,1389,1395,1397,1399,1402,1403,1406,1407,1409,1410,1413,1415,1416,1417,1424,1430,1434,1437,1438,1440,1441,1444,1445,1446,1478,1479,1481,1484,1488,1489,1496,1504,1506,1509,1510,1531,1542,1544,1571,1577,1587,1588";</script>
+<style>
+ul.prdList > li .thumbnail{position:relative}
+.vsk-ship-badge{position:absolute;left:12px;bottom:12px;width:34%;max-width:88px;min-width:52px;
+  z-index:6;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+</style>
+<script>
+/* 재고 있는 상품 썸네일에 「바로출발」 배지 */
+(function () {
+  "use strict";
+  var SRC = "data:image/png;base64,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";
+  var SET = null;
+  function set() {
+    if (!SET) {
+      SET = {};
+      var a = (window.VSK_SHIP || "").split(",");
+      for (var i = 0; i < a.length; i++) if (a[i]) SET[a[i]] = 1;
+    }
+    return SET;
+  }
+  /* 2026-12-03: 최신 목록은 큐레이션봇이 깃허브에 3분마다 올린다(카페24 로그인 불필요).
+     위 VSK_SHIP 은 깃허브를 못 읽을 때만 쓰는 예비 목록이다. */
+  function loadLive() {
+    try {
+      fetch("https://vskdoll.github.io/vskdoll-shop-data/ship.json?v=" + Math.floor(Date.now() / 60000))
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (a) {
+          if (!a || !a.length) return;
+          var s = {};
+          for (var i = 0; i < a.length; i++) s[String(a[i])] = 1;
+          SET = s;
+          paint();
+        })["catch"](function () {});
+    } catch (e) {}
+  }
+  function paint() {
+    var s = set();
+    var lis = document.querySelectorAll("li[id^=anchorBoxId_]");
+    for (var i = 0; i < lis.length; i++) {
+      var li = lis[i];
+      var no = li.id.replace("anchorBoxId_", "");
+      var th = li.querySelector(".thumbnail");
+      if (!th) continue;
+      var had = th.querySelector(".vsk-ship-badge");
+      if (s[no]) {
+        if (had) continue;
+        var img = document.createElement("img");
+        img.className = "vsk-ship-badge";
+        img.src = SRC; img.alt = "바로출발";
+        th.appendChild(img);
+      } else if (had) {
+        had.parentNode.removeChild(had);   /* 재고 빠진 상품은 떼어 낸다 */
+      }
+    }
+  }
+  function boot() {
+    paint();
+    loadLive();
+    [500, 1500, 3000].forEach(function (ms) { setTimeout(paint, ms); });
+    var t = null;
+    new MutationObserver(function () {          /* MORE·무한스크롤로 늘어난 상품 */
+      clearTimeout(t); t = setTimeout(paint, 250);
+    }).observe(document.body, {childList: true, subtree: true});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- vsk-ship-list end -->
