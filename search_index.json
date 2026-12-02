@@ -157,7 +157,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=1503",
     "selling": "T",
     "sold_out": "F",
-    "ship": true
+    "ship": false
   },
   {
     "product_no": 1496,
@@ -1364,7 +1364,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=1254",
     "selling": "T",
     "sold_out": "T",
-    "ship": true
+    "ship": false
   },
   {
     "product_no": 1252,
@@ -3019,7 +3019,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=1023",
     "selling": "T",
     "sold_out": "F",
-    "ship": true
+    "ship": false
   },
   {
     "product_no": 1022,
@@ -5110,7 +5110,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=691",
     "selling": "T",
     "sold_out": "F",
-    "ship": true
+    "ship": false
   },
   {
     "product_no": 688,
@@ -5422,7 +5422,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=630",
     "selling": "T",
     "sold_out": "F",
-    "ship": false
+    "ship": true
   },
   {
     "product_no": 629,
@@ -5789,7 +5789,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=576",
     "selling": "T",
     "sold_out": "F",
-    "ship": false
+    "ship": true
   },
   {
     "product_no": 572,
@@ -5859,7 +5859,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=566",
     "selling": "T",
     "sold_out": "F",
-    "ship": true
+    "ship": false
   },
   {
     "product_no": 561,
@@ -6729,7 +6729,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=440",
     "selling": "T",
     "sold_out": "F",
-    "ship": false
+    "ship": true
   },
   {
     "product_no": 437,
@@ -8123,7 +8123,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=285",
     "selling": "T",
     "sold_out": "F",
-    "ship": true
+    "ship": false
   },
   {
     "product_no": 283,
@@ -8229,7 +8229,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=274",
     "selling": "T",
     "sold_out": "F",
-    "ship": false
+    "ship": true
   },
   {
     "product_no": 269,
@@ -8898,7 +8898,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=201",
     "selling": "T",
     "sold_out": "F",
-    "ship": false
+    "ship": true
   },
   {
     "product_no": 193,
@@ -8925,7 +8925,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=192",
     "selling": "T",
     "sold_out": "F",
-    "ship": true
+    "ship": false
   },
   {
     "product_no": 191,
@@ -9621,7 +9621,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=125",
     "selling": "T",
     "sold_out": "F",
-    "ship": true
+    "ship": false
   },
   {
     "product_no": 124,
@@ -9820,7 +9820,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=106",
     "selling": "T",
     "sold_out": "F",
-    "ship": true
+    "ship": false
   },
   {
     "product_no": 105,
@@ -10193,7 +10193,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=70",
     "selling": "T",
     "sold_out": "F",
-    "ship": true
+    "ship": false
   },
   {
     "product_no": 69,
@@ -10424,7 +10424,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=44",
     "selling": "T",
     "sold_out": "F",
-    "ship": false
+    "ship": true
   },
   {
     "product_no": 43,
