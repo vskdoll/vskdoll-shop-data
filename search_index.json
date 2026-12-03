@@ -2383,7 +2383,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=1099",
     "selling": "T",
     "sold_out": "T",
-    "ship": true
+    "ship": false
   },
   {
     "product_no": 1096,
@@ -5443,8 +5443,8 @@
     "image": "https://vskdoll.com/web/product/big/202501/501db33ddb9facd22770795558b33c92.gif",
     "url": "https://vskdoll.com/product/detail.html?product_no=628",
     "selling": "T",
-    "sold_out": "F",
-    "ship": true
+    "sold_out": "T",
+    "ship": false
   },
   {
     "product_no": 626,
