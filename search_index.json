@@ -5950,7 +5950,7 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=553",
     "selling": "T",
     "sold_out": "F",
-    "ship": false
+    "ship": true
   },
   {
     "product_no": 552,
