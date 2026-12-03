@@ -2382,7 +2382,7 @@
     "image": "https://vskdoll.com/web/product/big/202412/0c2aac8bea2c30efc7965d016e6ec192.gif",
     "url": "https://vskdoll.com/product/detail.html?product_no=1099",
     "selling": "T",
-    "sold_out": "F",
+    "sold_out": "T",
     "ship": true
   },
   {
@@ -5443,7 +5443,7 @@
     "image": "https://vskdoll.com/web/product/big/202501/501db33ddb9facd22770795558b33c92.gif",
     "url": "https://vskdoll.com/product/detail.html?product_no=628",
     "selling": "T",
-    "sold_out": "F",
+    "sold_out": "T",
     "ship": true
   },
   {
