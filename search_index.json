@@ -10823,6 +10823,6 @@
     "url": "https://vskdoll.com/product/detail.html?product_no=11",
     "selling": "T",
     "sold_out": "F",
-    "ship": false
+    "ship": true
   }
 ]
